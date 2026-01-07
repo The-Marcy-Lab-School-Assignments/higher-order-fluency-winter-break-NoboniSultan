@@ -12,13 +12,60 @@ const alumni = [
 ];
 
 // Questions 1-7 (using animals array)
+//1
+const pluralize = arr => arr.map((word) => word + 's')
+
+//2
+const uppercase = arr => arr.map((word) => word[0].toUpperCase() + word.slice(1))
+
+//3
+const longWords = arr => arr.filter((word) => word.length > 3)
+
+//4
+const oddLength = arr => arr.filter((word) => word.length % 2 !== 0)
+
+//5
+const longToShort = arr => [...arr].sort((a, b) => b.length - a.length)
+
+//6
+const noVowel = arr => arr.map((word) =>
+  word.split('').map(letter => {
+    if ('aeiou'.includes(letter.toLowerCase())) {
+      return 'x'
+    } else {
+      return letter
+    }
+  })
+    .join('')
+)
+//7
+const allFour = arr => arr.every((word) => word.length === 4)
 
 // Questions 8-9 (using numbers array)
+//8
+const sum = arr => arr.reduce((total, num) => total + num, 0)
 
+//9
+const evenNumbers = arr => arr.filter((num) => num % 2 === 0)
 // Questions 10-15 (using alumni array)
+//10
+const oddJob = arr => arr.filter((person) => person.job.length % 2 !== 0)
 
+//11
+const updateLanguage = arr => arr.map((person) => person.language === 'JavaScript' ? { ...person, language: 'ES6' } : person)
 
-// Test the functions
+//12
+const orderedAlumni = arr => [...arr].sort((a, b) => b.age - a.age)
+
+//13
+const averageAge = arr => Math.round(arr.reduce((sum, person) => sum + person.age, 0) / arr.length)
+
+//14
+const ninetiesBabies = arr => arr.filter((person) => person.age > 25)
+
+//15
+const allUseJavaScript = arr => arr.every((person) => person.language === 'JavaScript')
+
 console.log('=== Testing with animals array (Questions 1-7) ===');
 console.log('1. pluralize:', pluralize(animals));
 console.log('2. uppercase:', uppercase(animals));
